@@ -1,45 +1,45 @@
 name: "fierce"
 command: "fierce"
 enabled: true
-short_description: "DNS侦察工具"
+short_description: "DNSreconnaissance tools"
 description: |
-  Fierce是一个DNS侦察工具，用于发现目标域名的子域名。
+  Fierceis aDNSReconnaissance tool used to discover subdomains of a target domain.
 
-  **主要功能：**
-  - 子域名发现
-  - DNS暴力破解
-  - 区域传输测试
-  - 网络映射
+  **Main features:**
+  - Subdomain Discovery
+  - DNSbrute force
+  - zone transfer testing
+  - Network Mapping
 
-  **使用场景：**
-  - DNS侦察
-  - 子域名枚举
-  - 网络映射
-  - 渗透测试
+  **Use case:**
+  - DNSrecon
+  - subdomain enumeration
+  - Network Mapping
+  - Penetration testing
 parameters:
   - name: "domain"
     type: "string"
-    description: "目标域名"
+    description: "Target Domain"
     required: true
     flag: "-dns"
     format: "flag"
   - name: "dns_server"
     type: "string"
-    description: "要使用的DNS服务器"
+    description: "to useDNSserver"
     required: false
     flag: "-dnsserver"
     format: "flag"
   - name: "additional_args"
     type: "string"
     description: |
-      额外的fierce参数。用于传递未在参数列表中定义的fierce选项。
+      ExtrafierceParameters. Used to pass values not defined in the parameter listfierceOptions.
 
-      **示例值：**
-      - 根据工具特性添加常用参数示例
+      **example value:**
+      - Add common parameter examples based on tool features
 
-      **注意事项：**
-      - 多个参数用空格分隔
-      - 确保参数格式正确，避免命令注入
-      - 此参数会直接追加到命令末尾
+      **Notes:**
+      - separate multiple parameters with spaces
+      - Ensure correct parameter format to avoid command injection
+      - This parameter will be directly appended to the end of the command
     required: false
     format: "positional"

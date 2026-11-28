@@ -57,29 +57,29 @@ args:
     fi
   - "_"
 enabled: true
-short_description: "在指定虚拟环境中创建/激活并安装Python依赖"
+short_description: "Create in specified virtual environment/Activate and installPythondependency"
 description: |
-  在虚拟环境中安装Python包。
+  Install in a virtual environmentPythonPackage.
 
-  **主要功能：**
-  - 安装Python包
-  - 虚拟环境支持
-  - 依赖管理
+  **Main features:**
+  - installPythonPackage
+  - Virtual environment support
+  - dependency management
 
-  **使用场景：**
-  - 环境配置
-  - 依赖安装
-  - 工具安装
+  **Use case:**
+  - Environment Setup
+  - dependency installation
+  - tool installation
 parameters:
   - name: "package"
     type: "string"
-    description: "要安装的Python包名"
+    description: "to installPythonPackage name"
     required: true
     position: 0
     format: "positional"
   - name: "env_name"
     type: "string"
-    description: "虚拟环境名称（默认default）"
+    description: "virtual environment name (defaultdefault)"
     required: false
     default: "default"
     position: 1
@@ -87,15 +87,15 @@ parameters:
   - name: "additional_args"
     type: "string"
     description: |
-      额外的install-python-package参数。用于传递未在参数列表中定义的install-python-package选项。
+      Extrainstall-python-packageParameters. Used to pass values not defined in the parameter listinstall-python-packageOptions.
 
-      **示例值：**
-      - 根据工具特性添加常用参数示例
+      **example value:**
+      - Add common parameter examples based on tool features
 
-      **注意事项：**
-      - 多个参数用空格分隔
-      - 确保参数格式正确，避免命令注入
-      - 此参数会直接追加到命令末尾
+      **Notes:**
+      - separate multiple parameters with spaces
+      - Ensure correct parameter format to avoid command injection
+      - This parameter will be directly appended to the end of the command
     required: false
     format: "positional"
     default: ""

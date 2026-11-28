@@ -1,5 +1,5 @@
-name: 默认
-description: 默认角色，不额外携带用户提示词，使用默认MCP
+name: default
+description: Default role, without carrying extra user prompts, uses defaultMCP
 user_prompt: ""
 icon: "\U0001F535"
 enabled: true

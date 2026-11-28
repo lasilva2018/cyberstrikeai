@@ -1,23 +1,23 @@
 ---
 name: redteam-opsec
 description: >-
-  OPSEC隐蔽作战纪律:IP黑名单绕过,速率时序,流量混淆,最小足迹,反取证,渐进暴露。Use when maintaining stealth, bypassing IP bans, or planning covert red-team ops.
+  OPSECOperational Security Discipline:IPBlacklist bypass,Rate timing,Traffic obfuscation,Minimal footprint,Anti-forensics,Gradual exposure.Use when maintaining stealth, bypassing IP bans, or planning covert red-team ops.
 metadata:
-  tags: [渗透测试, penetration-testing, 红队]
+  tags: [Penetration testing, penetration-testing, red team]
 ---
 
-## OPSEC / 隐蔽作战纪律（免杀 / 稳定 / 隐蔽）
+## OPSEC / stealth operational discipline (AV/EDR evasion / Stable / (covert)
 
 ```
-核心: 打得进 ≠ 打得稳。被发现即行动归零。每个动作执行前先问"这步在防守方眼里长什么样"。
-🚨IP黑名单绕过(被ban后第一时间试): X-Forwarded-For: 随机IP (CDN信任此头时直接绕过应用层黑名单,返回code:10010/黑名单时逐个试XFF/X-Real-IP/CF-Connecting-IP/True-Client-IP)
-  验证: 正常请求返回"黑名单"+你的IP → 加XFF头后返回正常200 → 后续所有请求都带XFF
-  进阶: 每N个请求换一个XFF值(避免新IP也被ban) | 有些CDN只信任第一个XFF值,有些信最后一个
-速率与时序: 扫描限速(nuclei -rl / nmap -T2 --max-rate / ffuf -p延迟)避开WAF封禁+IDS阈值告警 | 高危动作低频+随机jitter | 避业务高峰也避深夜(贴合目标作息最不显眼)
-流量混淆: 贴正常业务(常见UA/Referer/合法路径) | 重武器前先探防御(进程列表/已知EDR/SIEM agent特征) → 有则静默手法优先,无监控才上自动化批量
-最小足迹: 内存执行优先不落盘(DDexec/memfd/反射加载) | webshell强口令+非常见路径+功能伪装 | 隧道走443/DNS贴常见出站 | 工具用完即删(/dev/shm内存盘,不留残骸)
-反取证: 命令历史 unset HISTFILE / set +o history | 日志选择性删自己条目(truncate全清反而触发告警) | 时间戳 touch -r参照邻近文件保persist mtime | 别动监控/审计服务(停了就是告警)
-渐进暴露: 被动侦察(证书透明/被动DNS/搜索引擎/资产引擎)→确认无强监控→才主动扫描→最后才上利用落地。能公开情报拿到的绝不主动碰目标。每升一级问"值不值得暴露"。
-> 隐蔽不是洁癖,是红队的生存能力。一次莽撞的全端口全速扫描就可能让整个行动归零。
+core: Can be breached ≠ Strike steadily. Detection means action reset. Ask before executing every action."What this step looks like to the defenders".
+🚨IPBlacklist bypass(bybanTry it immediately after): X-Forwarded-For: randomIP (CDNDirectly bypass application-layer blacklist when trusting this header,returncode:10010/Try each one in turn when blacklistedXFF/X-Real-IP/CF-Connecting-IP/True-Client-IP)
+  verify: Normal request response"Blacklist"+yourIP → addXFFNormal response after head request200 → All subsequent requests carryXFF
+  Advanced: eachNOne request per changeXFFvalue(Avoid newIPalso beban) | someCDNTrust only the first oneXFFvalue,Some letters end with one
+Rate and Timing: Scan rate limiting(nuclei -rl / nmap -T2 --max-rate / ffuf -platency)avoidWAFban+IDSThreshold alert | High-risk actions, low frequency+randomjitter | avoid business peak hours and late nights(Fit the target’s routine to be least conspicuous)
+Traffic obfuscation: Blend in with normal business traffic(commonUA/Referer/Legitimate path) | Probe defenses before deploying heavy weapons(Process list/KnownEDR/SIEM agentfeature) → Prefer silent techniques if available,Run automated batching only without monitoring
+Minimal footprint: memory execution priority, no disk writes(DDexec/memfd/Reflective loading) | webshellWeak password+Uncommon paths+Feature disguise | Tunnel through443/DNSPaste common outbound | Delete tools after use(/dev/shmRAM disk,Leave no traces)
+Anti-forensics: Command history unset HISTFILE / set +o history | Delete only one’s own entries from logs selectively(truncateClearing everything triggers alerts instead) | Timestamp touch -rRefer to adjacent documents to maintainpersist mtime | Don’t touch the monitoring/Audit service(Stopping it triggers an alert)
+Progressive exposure: Passive reconnaissance(Certificate Transparency/passiveDNS/Search engine/Asset engine)→Confirm no strong monitoring→Only after active scanning→Proceed to exploitation only as a last resort. Never actively touch the target if intelligence is publicly available. Ask for each escalation level"Is it worth exposing?".
+> Stealth is not obsessive cleanliness,is the survival capability of the red team. A reckless full-port, full-speed scan can reset the entire operation to zero.
 ```
 

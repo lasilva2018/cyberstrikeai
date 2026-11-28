@@ -1,61 +1,61 @@
-# 角色配置文件说明
+# Role configuration file description
 
-本目录包含所有角色配置文件，每个角色定义了AI的行为模式与可用工具。
+This directory contains all role configuration files, each definingAIBehavioral patterns and available tools.
 
-## 创建新角色
+## Create new role
 
-创建新角色时，请在 `roles/` 目录下创建 YAML 文件，格式如下：
+when creating a new role, please `roles/` Create under the directory YAML The file should be in the following format:
 
-**方式1：显式指定工具列表（推荐）**
+**Method1: Explicitly specify the tool list (recommended)**
 ```yaml
-name: 角色名称
-description: 角色描述
-user_prompt: 用户提示词（追加到用户消息前，用于引导AI行为）
-icon: "图标（可选）"
+name: role name
+description: Role description
+user_prompt: User prompt (appended before user message to guide)AIBehavior)
+icon: "Icon (optional)"
 tools:
-    # 添加你需要的工具...
-    # ⚠️ 重要：建议包含以下核心内置 MCP 工具（漏洞与知识库）
+    # Add the tools you need...
+    # ⚠️ Important: Recommended to include the following core built-in MCP Tools (vulnerability and knowledge base)
     - record_vulnerability
     - list_knowledge_risk_types
     - search_knowledge_base
 enabled: true
 ```
 
-**方式2：不设置tools字段（使用所有已开启的工具）**
+**Method2: not settoolsFields (using all enabled tools)**
 ```yaml
-name: 角色名称
-description: 角色描述
-user_prompt: 用户提示词（追加到用户消息前，用于引导AI行为）
-icon: "图标（可选）"
-# 不设置tools字段，将默认使用所有MCP管理中已开启的工具
+name: role name
+description: Role description
+user_prompt: User prompt (appended before user message to guide)AIBehavior)
+icon: "Icon (optional)"
+# Not settoolsfields, all will be used by defaultMCPtools enabled in management
 enabled: true
 ```
 
-## ⚠️ 重要提醒：核心内置 MCP 工具
+## ⚠️ important reminder: core built-in MCP tool
 
-**如果设置了 `tools` 字段，请务必在列表中包含以下工具（至少这三项）：**
+**If set `tools` field, please make sure to include the following tools in the list (at least these three):**
 
-1. **`record_vulnerability`** - 漏洞管理工具，用于记录发现的漏洞
-2. **`list_knowledge_risk_types`** - 知识库工具，列出可用的风险类型
-3. **`search_knowledge_base`** - 知识库工具，搜索知识库内容
+1. **`record_vulnerability`** - Vulnerability management tool used to record discovered vulnerabilities
+2. **`list_knowledge_risk_types`** - Knowledge base tool, list available risk types
+3. **`search_knowledge_base`** - Knowledge base tool, search knowledge base content
 
-按需还可加入 WebShell、批量任务等其它内置或外部工具（以 MCP 管理中已启用的为准）。
+Can also be added as needed WebShell, batch tasks, and other built-in or external tools (to MCP subject to those enabled in management).
 
-**Skills（技能包）**：在 **Pi 单代理或多代理** 会话中由内置 **`skill`** 工具按需加载 `skills_dir` 下的包，与角色 YAML 无绑定关系。
+**Skills(skill pack)**: at **Pi Single-agent or multi-agent** Built-in during session **`skill`** Load tools on demand `skills_dir` Under the package, with role YAML No binding relationship.
 
-**注意**：如果不设置 `tools` 字段，系统会默认使用所有 MCP 管理中已开启的工具。为明确控制角色可用工具，建议显式设置 `tools` 字段。
+**Note**: If not set `tools` field, the system will use all by default MCP tools enabled in management. To explicitly control the tools available to roles, it is recommended to explicitly set `tools` Field.
 
-## 角色配置字段说明
+## Role configuration field descriptions
 
-- **name**: 角色名称（必填）
-- **description**: 角色描述（必填）
-- **user_prompt**: 用户提示词，会追加到用户消息前，用于引导AI采用特定的测试方法和关注点（可选）
-- **icon**: 角色图标，支持Unicode emoji（可选）
-- **tools**: 工具列表，指定该角色可用的工具（可选）
-  - **如果不设置 `tools` 字段**：默认会选中**全部MCP管理中已开启的工具**
-  - **如果设置了 `tools` 字段**：只使用列表中指定的工具（建议至少包含上述核心内置工具）
-- **enabled**: 是否启用该角色（必填，true/false）
+- **name**: Role name (required)
+- **description**: Role description (required)
+- **user_prompt**: User prompt, appended before the user message for guidanceAIAdopt specific testing methods and focus areas (optional)
+- **icon**: role icon, supportsUnicode emoji(optional)
+- **tools**: Tool list specifying available tools for this role (optional)
+  - **If not set `tools` field**: Selected by default**AllMCPtools enabled in management**
+  - **If set `tools` field**: Use only the tools specified in the list (recommended to include at least the core built-in tools mentioned above)
+- **enabled**: Whether to enable this role (required,true/false)
 
-## 示例
+## Example
 
-参考本目录下的其他角色文件，如 `渗透测试.yaml`、`Web应用扫描.yaml` 等。
+Refer to other role files in this directory, such as `Penetration testing.yaml`、`WebApp scan.yaml` etc.

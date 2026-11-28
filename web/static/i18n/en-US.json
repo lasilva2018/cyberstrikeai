@@ -1950,7 +1950,8 @@
     "colPerms": "Permissions",
     "colOwner": "Owner",
     "colGroup": "Group",
-    "colType": "Type"
+    "colType": "Type",
+    "dbProfileName": "DB profile name"
   },
   "mcp": {
     "monitorTitle": "MCP Status Monitor",

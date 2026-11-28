@@ -1,8 +1,8 @@
-# 表单 / 检查项（示例）
+# form / Checklist item (example)
 
-本文件演示 **Level 3** 资源：与主说明分离，按需通过多代理 **`skill`** 或 HTTP `resource_path=FORMS.md` 加载。
+This document demonstrates **Level 3** Resources: separated from main instructions, on-demand via multi-agents **`skill`** or HTTP `resource_path=FORMS.md` Loading.
 
-## 授权检查表
+## Authorization checklist
 
-- 书面授权是否在有效期内？
-- 测试范围（域名 / IP）是否与授权一致？
+- Is the written authorization within its validity period?
+- Test scope (domain / IP) consistent with authorization?

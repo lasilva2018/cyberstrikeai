@@ -1,45 +1,45 @@
 name: "katana"
 command: "katana"
 enabled: true
-short_description: "下一代Web爬虫和蜘蛛工具"
+short_description: "Next-genWebCrawlers and spider tools"
 description: |
-  Katana是一个快速、智能的Web爬虫工具，用于发现Web应用中的端点和资源。
+  Katanais a fast and intelligentWebcrawler tool used to discoverWebendpoints and resources in applications.
 
-  **主要功能：**
-  - 智能Web爬虫
-  - JavaScript渲染支持
-  - 表单提取
-  - 端点发现
+  **Main features:**
+  - SmartWebCrawler
+  - JavaScriptRendering Support
+  - form extraction
+  - Endpoint discovery
 
-  **使用场景：**
-  - Web应用侦察
-  - 端点发现
-  - 内容爬取
-  - 安全测试
+  **Use case:**
+  - WebApp reconnaissance
+  - Endpoint discovery
+  - Content Crawling
+  - Security testing
 parameters:
   - name: "url"
     type: "string"
-    description: "目标URL"
+    description: "TargetURL"
     required: true
     flag: "-u"
     format: "flag"
   - name: "depth"
     type: "int"
-    description: "爬取深度"
+    description: "crawl depth"
     required: false
     flag: "-d"
     format: "flag"
     default: 3
   - name: "js_crawl"
     type: "bool"
-    description: "启用JavaScript爬取"
+    description: "EnableJavaScriptcrawling"
     required: false
     flag: "-jc"
     format: "flag"
     default: true
   - name: "form_extraction"
     type: "bool"
-    description: "启用表单提取（-fx / -form-extraction）"
+    description: "Enable form extraction (-fx / -form-extraction)"
     required: false
     flag: "-fx"
     format: "flag"
@@ -47,17 +47,17 @@ parameters:
   - name: "additional_args"
     type: "string"
     description: |
-      额外的Katana参数。用于传递未在参数列表中定义的Katana选项。
+      ExtraKatanaParameters. Used to pass values not defined in the parameter listKatanaOptions.
 
-      **示例值：**
-      - "-headless": 使用无头浏览器
-      - "-output-template '{{url}}'": 自定义输出格式
-      - "-output output.txt": 输出到文件
-      - "-c 20": 并发数
+      **example value:**
+      - "-headless": Use a headless browser
+      - "-output-template '{{url}}'": Custom output format
+      - "-output output.txt": Output to file
+      - "-c 20": Concurrency
 
-      **注意事项：**
-      - 多个参数用空格分隔
-      - 确保参数格式正确，避免命令注入
-      - 此参数会直接追加到命令末尾
+      **Notes:**
+      - separate multiple parameters with spaces
+      - Ensure correct parameter format to avoid command injection
+      - This parameter will be directly appended to the end of the command
     required: false
     format: "positional"
